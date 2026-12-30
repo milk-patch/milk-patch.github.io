@@ -37,11 +37,11 @@ const NOTICES = [];
 
 const GAMES = [
   {
-    id: "asteka", title: "태양의 신전 - 아스테카", orig: "太陽の神殿 アステカII",
+    id: "asteka", title: "태양의 신전 - 아스테카 Ⅱ", orig: "太陽の神殿 アステカII",
     platform: "FC", genre: "어드벤처", year: 1988, maker: "일본 팔콤, 컴파일", publisher: "도쿄서적",
     summary: "마야 유적 치첸이트사를 돌며 태양의 열쇠를 찾는 어드벤처입니다. 패미컴판에는 롤플레잉 요소와 새 음악이 더해졌습니다.",
-    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
-    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+    version: "v1.0.0", date: "2026-12-31", file: "asteka-v1.0.0.bps", size: "65 KB", crc32: "DFE39C1E", sha1: "", header: "", result: "106DD720",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [["v1.0.0", "2026-12-31", "첫 공개"]], shots: []
   },
   {
     id: "blackthorne", title: "블랙쏜", orig: "Blackthorne",
