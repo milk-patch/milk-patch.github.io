@@ -60,8 +60,8 @@ function pageHome() {
   const grid = l => `<div class="grid">${l.map(card).join('')}</div>`;
   main.innerHTML = (f ? `<a class="win feat" href="#g-${esc(f.id)}"><img src="${shot(f)}" alt="" width="500" height="312"><div><i>대표 작품 · ${PLAT[f.platform]}</i><h2>${esc(f.title)}</h2><p>${esc(f.summary)}</p><span class="btn">자세히 보기</span></div></a>` : '') + notice() +
     (work.length ? sec('진행 중인 작업', work.length + '종', '#patches', grid(work)) : '') +
-    (out.length ? sec('최신 배포 한글 패치', out.length + '종', '#patches', grid(out.slice(0, 8))) : '') +
-    (soon.length ? sec('공개를 앞둔 패치', soon.length + '종', '#patches', grid(soon.slice(0, out.length ? 4 : 8))) : '');
+    (out.length ? sec('최신 배포 한글 패치', out.length + '종', '#patches', grid(out.slice(0, 12))) : '') +
+    (soon.length ? sec('공개를 앞둔 패치', soon.length + '종', '#patches', grid(soon.slice(0, 8))) : '');
 }
 
 /* ---------- 패치 목록 ---------- */
@@ -113,7 +113,7 @@ function pageGame(g) {
   ${g.history.length ? s('변경 이력', `<dl>${g.history.map(h => `<dt>${esc(h[0])}</dt><dd>${esc(h[1])}<br>${esc(h[2])}</dd>`).join('')}</dl>`) : ''}
   ${g.credits ? s('저작권과 글꼴', `<p class="pre">${esc(g.credits)}</p>`) : ''}
   </div><aside>
-  ${s('게임 정보', `<dl><dt>기종</dt><dd>${PLAT[g.platform]}</dd><dt>장르</dt><dd>${esc(g.genre)}</dd><dt>발매</dt><dd>${esc(g.year)}년</dd><dt>제작</dt><dd>${esc(g.maker)}</dd><dt>유통</dt><dd>${esc(g.publisher)}</dd></dl>`)}
+  ${s('게임 정보', `<dl><dt>기종</dt><dd>${PLAT[g.platform]}</dd><dt>장르</dt><dd>${esc(g.genre)}</dd><dt>발매</dt><dd>${esc(g.year)}년</dd><dt>제작</dt><dd>${esc(g.maker || SOON)}</dd><dt>유통</dt><dd>${esc(g.publisher)}</dd></dl>`)}
   ${(info => info.length ? s('패치 정보', rows(info)) : '')([['번역 범위', scope.length ? '' : g.scope || SOON], ['동작 확인', g.env?.length ? '' : g.tested || SOON], ['알려진 문제', issues.length || g.file ? '' : SOON]].filter(x => x[1]))}
   ${g.docs?.length ? s('함께 받는 문서', g.docs.map(x => `<div class="item"><a href="files/${encodeURIComponent(x[1])}" download>${esc(x[0])}</a></div>`).join('')) : ''}
   <a class="btn" href="#guide-${g.platform.toLowerCase()}">${PLAT[g.platform]} 적용 가이드</a>

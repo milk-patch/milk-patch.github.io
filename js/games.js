@@ -28,7 +28,7 @@
 const SITE = {
   webpatch: false,     // 웹패치 기능. true 로 바꾸면 메뉴와 게임 페이지에 다시 나타납니다.
   name: "멸균우유 팩토리",
-  email: "",           // 권리자와 이용자가 연락할 이메일
+  email: "auto.xhot@gmail.com",           // 권리자와 이용자가 연락할 이메일
   featured: "",   // 홈 화면 맨 위에 크게 보여 줄 게임의 id (스크린샷이 있어야 나옵니다)
   repo: ""             // GitHub 저장소. 예) "아이디/저장소이름"  적으면 다운로드 수가 표시됩니다.
 };
@@ -337,7 +337,147 @@ const GAMES = [
     guides: [],
     history: [["v1.1.7", "2026-12-31", "사이트 첫 공개"]],
     shots: []
-  }
+  },
+  {
+    id: "yuureiressha", title: "아카가와 지로의 유령열차", orig: "赤川次郎の幽霊列車",
+    platform: "FC", genre: "어드벤처", year: 1991, maker: "마이티 크래프트", publisher: "킹 레코드",
+    summary: "유령열차 소문이 도는 외딴 마을에서 여덟 사람이 사라진 사건을 쫓는 추리 어드벤처입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "businesswars", title: "비즈니스 워즈 - 최강 7대 상사", orig: "ビジネスウォーズ 最強七大商社",
+    platform: "FC", genre: "시뮬레이션", year: 1992, maker: "헥트", publisher: "헥트",
+    summary: "상사의 일원이 되어 협상과 경영 판단을 거듭하는 비즈니스 게임입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "darklord", title: "다크 로드", orig: "ダークロード",
+    platform: "FC", genre: "RPG", year: 1991, maker: "데이터 이스트", publisher: "데이터 이스트",
+    summary: "데이터 이스트가 패미컴으로 내놓은 판타지 롤플레잉 게임입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "toukon", title: "격투 프로레슬링!! - 투혼전설", orig: "激闘プロレス!! 闘魂伝説",
+    platform: "FC", genre: "스포츠", year: 1989, maker: "테크모", publisher: "테크모",
+    summary: "개성 있는 레슬러를 골라 링 위에서 겨루는 프로레슬링 게임입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "gingaeiyuu", title: "은하영웅전설", orig: "銀河英雄伝説",
+    platform: "FC", genre: "시뮬레이션", year: 1988, maker: "도쿠마 쇼텐", publisher: "켐코",
+    summary: "다나카 요시키의 소설을 바탕으로 우주 함대를 지휘하는 전략 시뮬레이션입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "gunhed", title: "건헤드 - 새로운 전투", orig: "ガンヘッド 新たなる戦い",
+    platform: "FC", genre: "시뮬레이션", year: 1990, maker: "도호", publisher: "바리에",
+    summary: "영화 「건헤드」의 세계를 바탕으로 한 전략 게임입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "haja", title: "패사의 봉인", orig: "覇邪の封印",
+    platform: "FC", genre: "RPG", year: 1987, maker: "코가도 스튜디오", publisher: "아스키",
+    summary: "봉인에서 풀려난 마왕을 물리치기 위해 동료를 모아 떠나는 롤플레잉 게임입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "okhotsk", title: "홋카이도 연쇄 살인 - 오호츠크에 사라지다", orig: "北海道連鎖殺人 オホーツクに消ゆ",
+    platform: "FC", genre: "추리", year: 1987, maker: "팍스 소프트니카", publisher: "로그인 소프트(아스키)",
+    summary: "도쿄에서 시작된 사건을 따라 홋카이도 곳곳을 수사하는 추리 어드벤처입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "idolhakken", title: "아이돌 팔견전", orig: "アイドル八犬伝",
+    platform: "FC", genre: "어드벤처", year: 1989, maker: "나츠메", publisher: "토와치키",
+    summary: "유산을 걸고 정해진 기간 안에 아이돌로 성공해야 하는 코믹 어드벤처입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "kyotohana", title: "야마무라 미사 서스펜스 - 교토 꽃의 밀실 살인사건", orig: "山村美紗サスペンス 京都花の密室殺人事件",
+    platform: "FC", genre: "추리", year: 1989, maker: "토세", publisher: "타이토",
+    summary: "교토를 무대로 꽃에 얽힌 밀실 살인의 수수께끼를 푸는 추리 어드벤처입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "maharaja", title: "마하라자", orig: "マハラジャ",
+    platform: "FC", genre: "어드벤처", year: 1989, maker: "퀘스트", publisher: "선소프트",
+    summary: "인도풍 세계를 무대로 한 어드벤처 게임입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "minkymomo", title: "마법의 프린세스 밍키 모모 - 리멤버 드림", orig: "魔法のプリンセス ミンキーモモ リメンバードリーム",
+    platform: "FC", genre: "캐릭터 게임", year: 1992, maker: "비츠 래버러토리", publisher: "유타카",
+    summary: "애니메이션 「마법의 프린세스 밍키 모모」를 소재로 한 게임입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "maisonikkoku", title: "메종일각 - 추억의 포토그래프", orig: "めぞん一刻 想い出のフォトグラフ",
+    platform: "FC", genre: "어드벤처", year: 1988, maker: "보스텍", publisher: "보스텍",
+    summary: "낡은 하숙집 일각관을 무대로 한, 같은 이름의 만화 원작 어드벤처입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "marusa", title: "마루사의 여자", orig: "マルサの女",
+    platform: "FC", genre: "어드벤처", year: 1989, maker: "캡콤", publisher: "캡콤",
+    summary: "이타미 주조 감독의 영화를 바탕으로 탈세 사건을 조사하는 어드벤처입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "wataru", title: "마신영웅전 와타루 외전", orig: "魔神英雄伝ワタル外伝",
+    platform: "FC", genre: "RPG", year: 1990, maker: "웨스톤", publisher: "허드슨",
+    summary: "애니메이션 「마신영웅전 와타루」를 바탕으로 한 게임입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "oishinbo", title: "맛의 달인 - 궁극의 메뉴 3판 승부", orig: "美味しんぼ 究極のメニュー三本勝負",
+    platform: "FC", genre: "어드벤처", year: 1989, maker: "토세", publisher: "신세이 공업",
+    summary: "요리로 승부를 겨루는, 같은 이름의 만화 원작 어드벤처입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "royalblood", title: "로얄 블러드", orig: "ロイヤルブラッド",
+    platform: "FC", genre: "시뮬레이션", year: 1991, maker: "코에이", publisher: "코에이",
+    summary: "마법의 보석을 둘러싸고 영주들이 섬의 패권을 다투는 판타지 전략 시뮬레이션입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "tmnetwork", title: "TM 네트워크 - 라이브 인 파워 볼", orig: "TM NETWORK LIVE IN POWER BOWL",
+    platform: "FC", genre: "어드벤처", year: 1989, maker: "", publisher: "CBS 소니",
+    summary: "1999년에서 10년 전으로 돌아가 핵전쟁을 막는, 밴드 TM 네트워크 소재의 어드벤처입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "sanpei", title: "낚시광 산페이 - 블루 말린 편", orig: "釣りキチ三平 ブルーマーリン編",
+    platform: "FC", genre: "스포츠", year: 1988, maker: "빅터 음악산업", publisher: "빅터 음악산업",
+    summary: "대형 청새치에 도전하는, 같은 이름의 만화 원작 낚시 게임입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
+  {
+    id: "ushiotora", title: "요괴소년 호야 - 심연의 대요", orig: "うしおととら 深淵の大妖",
+    platform: "FC", genre: "RPG", year: 1993, maker: "픽셀, 톰 크리에이트", publisher: "유타카",
+    summary: "요괴를 물리치는 창을 이어받은 소년의 싸움을 그린 만화 원작 롤플레잉 게임입니다.",
+    version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
+    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
+  },
 ];
 
 /* 채워 넣은 예시 (참고용)
