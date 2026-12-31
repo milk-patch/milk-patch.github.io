@@ -465,7 +465,7 @@ const GAMES = [
     progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [], shots: []
   },
   {
-    id: "sanpei", title: "낚시광 산페이 - 블루 말린 편", orig: "釣りキチ三平 ブルーマーリン編",
+    id: "sanpei", title: "낚시광 산페이 - 블루 마린 편", orig: "釣りキチ三平 ブルーマーリン編",
     platform: "FC", genre: "스포츠", year: 1988, maker: "빅터 음악산업", publisher: "빅터 음악산업",
     summary: "대형 청새치에 도전하는, 같은 이름의 만화 원작 낚시 게임입니다.",
     version: "", date: "", file: "", size: "", crc32: "", sha1: "", header: "", result: "",
