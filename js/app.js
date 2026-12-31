@@ -4,7 +4,8 @@ const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const PLAT = { FC: 'FC/NES', PS1: 'PS1', DOS: 'DOS' };
 const SOON = '등록 예정';
-const check = ['원본 해시를 확인합니다', '웹패치 페이지에 내 파일을 넣어 값을 비교합니다. 값이 다르면 진행하지 마세요.'];
+const WEB = SITE.webpatch === true;   // 웹패치 켜기, 끄기
+const check = ['원본 해시를 확인합니다', (WEB ? '웹패치 페이지에 내 파일을 넣어 값을 비교합니다.' : '게임 페이지에 적힌 CRC32와 내 파일의 값을 비교합니다. 7-Zip 같은 프로그램으로 볼 수 있습니다.') + ' 값이 다르면 진행하지 마세요.'];
 const flips = ['패치 프로그램에서 두 파일을 고릅니다', 'Floating IPS 같은 프로그램에서 패치 파일과 원본 복사본을 차례로 고른 뒤 새 이름으로 저장합니다.'];
 const run = ['에뮬레이터나 실기에서 실행합니다', '타이틀 화면과 첫 대사가 한글로 나오면 적용된 것입니다.'];
 const GUIDE = {
@@ -96,15 +97,15 @@ function pageGame(g) {
   ${g.shots.length ? s('스크린샷', `<div class="film" id="film" tabindex="0" aria-label="화면 그림, 좌우로 넘겨 보기">${g.shots.map((x, i) => `<img src="files/${encodeURIComponent(x)}" alt="${esc(g.title)} 한글 화면 ${i + 1}">`).join('')}</div><div class="filmnav"><button type="button" class="btn" data-d="-1">이전</button><span id="fn">1 / ${g.shots.length}</span><button type="button" class="btn" data-d="1">다음</button></div>`) : ''}
   ${g.guides.length ? s('공략', g.guides.map(x => `<div class="item"><span>${esc(x[0])}<br>${esc(x[2])}</span><a class="btn" data-file="${esc(x[1])}" href="${esc(fileUrl(x[1]))}" download>받기</a></div>`).join('')) : ''}
   ${g.readme ? s('먼저 읽어 주세요', `<p class="pre">${esc(g.readme)}</p>`) : ''}
-  ${s('웹패치', `<p>${webReady(g) ? '원본 파일을 넣으면 바로 한글판으로 바꿔 드립니다.' : '아직 이 게임의 웹패치는 준비 중입니다. 원본이 맞는지는 지금도 확인하실 수 있습니다.'} 파일은 전송되지 않고 이 브라우저 안에서만 처리합니다.</p>${patchBox()}
-  <dl style="margin-top:18px"><dt>원본 CRC32</dt><dd>${esc(g.crc32 || SOON)}</dd><dt>원본 SHA-1</dt><dd>${esc(g.sha1 || SOON)}</dd></dl>`)}
+  ${WEB ? s('웹패치', `<p>${webReady(g) ? '원본 파일을 넣으면 바로 한글판으로 바꿔 드립니다.' : '아직 이 게임의 웹패치는 준비 중입니다. 원본이 맞는지는 지금도 확인하실 수 있습니다.'} 파일은 전송되지 않고 이 브라우저 안에서만 처리합니다.</p>${patchBox()}
+  <dl style="margin-top:18px"><dt>원본 CRC32</dt><dd>${esc(g.crc32 || SOON)}</dd><dt>원본 SHA-1</dt><dd>${esc(g.sha1 || SOON)}</dd></dl>`) : s('원본 확인', `<p>아래 값과 같은 원본에만 적용됩니다. 값이 다르면 판본이나 헤더가 다른 파일입니다.</p><dl style="margin-top:14px"><dt>CRC32</dt><dd>${esc(g.crc32 || SOON)}</dd><dt>SHA-1</dt><dd>${esc(g.sha1 || SOON)}</dd></dl>`)}
   ${g.history.length ? s('변경 이력', `<dl>${g.history.map(h => `<dt>${esc(h[0])}</dt><dd>${esc(h[1])}<br>${esc(h[2])}</dd>`).join('')}</dl>`) : ''}
   </div><aside>
   ${s('게임 정보', `<dl><dt>기종</dt><dd>${PLAT[g.platform]}</dd><dt>장르</dt><dd>${esc(g.genre)}</dd><dt>발매</dt><dd>${esc(g.year)}년</dd><dt>제작</dt><dd>${esc(g.maker)}</dd><dt>유통</dt><dd>${esc(g.publisher)}</dd></dl>`)}
   ${s('패치 정보', `<dl><dt>번역 범위</dt><dd>${esc(g.scope || SOON)}</dd><dt>동작 확인</dt><dd>${esc(g.tested || SOON)}</dd><dt>알려진 문제</dt><dd>${esc(g.issues || SOON)}</dd></dl>`)}
   <a class="btn" href="#guide-${g.platform.toLowerCase()}">${PLAT[g.platform]} 적용 가이드</a>
   </aside></div>`;
-  bindPatch(g);
+  if (WEB) bindPatch(g);
   const film = $('#film');
   if (film) {
     const at = () => Math.round(film.scrollLeft / film.clientWidth);
@@ -227,7 +228,7 @@ function pageTools() {
 }
 function pageGuide() {
   const g = GUIDE[st.guide];
-  main.innerHTML = `<div class="path"><a href="#home">홈</a> / <a href="#webpatch">웹패치</a> / 적용 가이드</div><h1 class="title">패치 적용 가이드</h1><p>기종을 고르고 순서대로 따라 하세요. 원본은 항상 복사본을 만들어 두셔야 합니다.</p>
+  main.innerHTML = `<div class="path"><a href="#home">홈</a> / ${WEB ? '<a href="#webpatch">웹패치</a> / ' : ''}적용 가이드</div><h1 class="title">패치 적용 가이드</h1><p>기종을 고르고 순서대로 따라 하세요. 원본은 항상 복사본을 만들어 두셔야 합니다.</p>
   <div class="tabs">${Object.entries(PLAT).map(([k, n]) => `<button type="button" class="btn" data-g="${k}" aria-pressed="${k === st.guide}">${n}</button>`).join('')}</div>
   <div class="cols"><div><section><h2>${PLAT[st.guide]} 패치 적용 순서</h2><ol class="steps">${g.steps.map((s, i) => `<li><b>${i + 1}</b><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}</ol></section></div>
   <aside><section><h2>패치 형식</h2><p>${g.format}</p></section><section><h2>준비할 원본</h2><p>${g.source}</p></section><section class="win box"><h2>가장 흔한 실패 원인</h2><p>${g.fail}</p></section></aside></div>`;
@@ -244,14 +245,14 @@ function pageAbout() {
 function route(first) {
   const h = location.hash.slice(1), g = h.startsWith('g-') && GAMES.find(x => 'g-' + x.id === h);
   const guide = h === 'guide' || h.startsWith('guide-');
-  const pg = { patches: [pagePatches, '한글 패치'], webpatch: [pageTools, '웹패치'], tools: [pageTools, '웹패치'], about: [pageAbout, '소개'] }[h];
+  const pg = { patches: [pagePatches, '한글 패치'], ...(WEB && { webpatch: [pageTools, '웹패치'], tools: [pageTools, '웹패치'] }), about: [pageAbout, '소개'] }[h];
   $('#hero').hidden = !!(g || guide || pg);
   if (g) pageGame(g);
   else if (guide) { const k = h.slice(6).toUpperCase(); if (GUIDE[k]) st.guide = k; pageGuide(); }
   else if (pg) pg[0]();
   else pageHome();
   document.title = (g ? g.title + ' 한글 패치 - ' : guide ? '적용 가이드 - ' : pg ? pg[1] + ' - ' : '') + SITE.name;
-  const cur = g ? 'patches' : guide || h === 'tools' ? 'webpatch' : pg ? h : 'home';
+  const cur = g ? 'patches' : guide ? (WEB ? 'webpatch' : 'guide') : h === 'tools' && WEB ? 'webpatch' : pg ? h : 'home';
   document.querySelectorAll('.top nav a').forEach(a => a.getAttribute('href') === '#' + cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (first !== true) { scrollTo({ top: 0, behavior: 'instant' }); main.focus({ preventScroll: true }); }
 }
@@ -260,6 +261,8 @@ $('#mail').textContent = SITE.email || SOON;
 $('#plats').innerHTML = Object.entries(PLAT).map(([k, n]) => `<button type="button" data-p="${k}">${n}<small>${GAMES.filter(g => g.platform === k).length}</small></button>`).join('');
 $('#plats').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { st.p = b.dataset.p; st.q = ''; toList(); } };
 $('#find').onsubmit = e => { e.preventDefault(); st.p = ''; st.q = $('#fq').value; $('#fq').value = ''; toList(); };
+$('#navtool').href = WEB ? '#webpatch' : '#guide';
+$('#navtool').textContent = WEB ? '웹패치' : '적용 가이드';
 drawStats();
 addEventListener('hashchange', route);
 route(true);
