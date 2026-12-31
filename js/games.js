@@ -42,8 +42,33 @@ const GAMES = [
     id: "asteka", title: "태양의 신전 - 아스테카 Ⅱ", cover: "title-asteka.png", orig: "太陽の神殿 アステカII",
     platform: "FC", genre: "어드벤처", year: 1988, maker: "일본 팔콤, 컴파일", publisher: "도쿄서적",
     summary: "마야 유적 치첸이트사를 돌며 태양의 열쇠를 찾는 어드벤처입니다. 패미컴판에는 롤플레잉 요소와 새 음악이 더해졌습니다.",
-    version: "v1.0.0", date: "2026-12-31", file: "asteka-v1.0.0.bps", size: "65 KB", crc32: "DFE39C1E", sha1: "", header: "", result: "106DD720",
-    progress: 0, scope: "", tested: "", issues: "", readme: "", guides: [], history: [["v1.0.0", "2026-12-31", "첫 공개"]], shots: []
+    version: "v1.0.0", date: "2026-12-31", file: "asteka-v1.0.0.bps", saveas: "azteca_kr_v1.0.0.bps", size: "65 KB", 
+    rom: "일본판", romsize: "262,160바이트 (iNES 헤더 16바이트 포함)",
+    crc32: "DFE39C1E", md5: "5d5d51c53f8a2d39acc9fc9e59533619", sha1: "",
+    sha256: "75777ae2d8a47465be209d2675d0a253d51a30fe5a0742b449b3360a76427112", header: "", 
+    result: "106DD720", resultsize: "262,160바이트", resultmd5: "977a84695446bafe91205f2529b6bc94",
+    resultsha256: "e5f8f53b4d42ca322c18109963ee97d871dacfce0008d7013f1b22ecb7252da1",
+    progress: 0, 
+    scope: "타이틀의 ASTEKA와 cm, Lv, Hp를 제외한 모든 텍스트",
+    tested: "모바일 RetroArch v1.22.2 + Mesen 코어 v0.9.9에서 오프닝부터 엔딩, 스태프롤까지 진행 확인. 그 밖의 에뮬레이터와 실기는 확인하지 않았습니다.",
+    issues: [
+      "기도의 말(패스워드)은 원작 일본판과 서로 호환되지 않습니다. 한글판에서 만든 기도의 말은 한글판에서만 쓸 수 있습니다.",
+      "이름은 게임에 들어 있는 한글 음절로만 만들 수 있습니다. 닭, 값처럼 드문 글자는 입력되지 않습니다."
+    ],
+    howto: [
+      ["Rom Patcher JS (웹 브라우저)", "ROM 파일에 원본 롬, Patch 파일에 받은 BPS 파일을 넣고 Apply patch를 누릅니다."],
+      ["Floating IPS(Flips) 등 BPS 지원 프로그램", "Apply Patch를 누르고 BPS 파일과 원본 롬을 차례로 고른 뒤 저장할 이름을 정합니다."],
+      ["RetroArch 소프트패치", "롬 파일을 바꾸지 않는 방법입니다. 패치 파일 이름을 롬과 같게 바꿔(확장자만 .bps) 같은 폴더에 두면, 롬을 불러올 때 자동으로 적용됩니다."]
+    ],
+    notice: "BPS 패치는 원본의 CRC32를 스스로 확인하며, 다른 판본이나 다른 덤프에는 적용되지 않습니다. 헤더가 없는 롬(262,144바이트)은 iNES 헤더가 붙은 판으로 준비해야 합니다.",
+    tips: [
+      "B를 누르면 시간을 보낼 수 있습니다.",
+      "전투 전에 악령을 보면 진행 순서가 맞는지 확인하고 약점을 파악할 수 있습니다.",
+      "'조합'은 신중하게, 세이브는 매 순간 다르게."
+    ],
+    credits: "원작 「太陽の神殿」의 저작권은 각 권리자에게 있습니다. 이 패치는 비공식 팬 번역이며 원작사와 관계가 없습니다. 롬 파일을 배포하거나 공유하지 말아 주세요.\n한글 글꼴: Galmuri, Copyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev), SIL Open Font License 1.1",
+    docs: [["README", "asteka-README.txt"], ["Galmuri 글꼴 라이선스", "Galmuri-LICENSE.txt"]],
+    readme: "", guides: [], history: [["v1.0.0", "2026-12-31", "첫 공개"]], shots: []
   },
   {
     id: "blackthorne", title: "블랙쏜", orig: "Blackthorne",
@@ -132,4 +157,9 @@ const GAMES = [
     readme: "저장 방법이나 주의할 점. 줄을 바꿀 때는 \\n 을 씁니다.",
     guides: [["완전 공략집", "portopia-guide.pdf", "3 MB"]],     <- 직접 만든 공략
     shots: ["portopia-1.png", "portopia-2.png"]      <- files 폴더에 넣은 화면 그림
+   README의 내용은 위 "태양의 신전"처럼 나눠 적습니다. 없는 칸은 빼도 됩니다.
+     rom, romsize, crc32, md5, sha1, sha256      원본 정보
+     result, resultsize, resultmd5, resultsha256  패치 후 정보
+     howto 적용 방법, notice 주의, issues 알려진 문제, tips 게임 팁, credits 저작권, docs 함께 받는 문서
+     saveas 내려받을 때의 파일 이름
    대표 이미지를 바꾸려면 그림을 img 폴더에 넣고 cover 칸에 이름을 적습니다.  예) cover: "title-portopia.png" */

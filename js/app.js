@@ -88,21 +88,32 @@ function drawList() {
 /* ---------- 게임 상세 ---------- */
 function pageGame(g) {
   const s = (t, x) => `<section><h2>${t}</h2>${x}</section>`;
+  const rows = l => `<dl>${l.filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`;
+  const list = l => `<ul class="list">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const issues = [].concat(g.issues || []);
   main.innerHTML = `<div class="path"><a href="#home">홈</a> / <a href="#patches">한글 패치</a> / ${PLAT[g.platform]}</div>
   <section class="head"><img src="${shot(g)}" alt="" width="480" height="300"><div>
   <div class="badges"><span>${status(g)}</span>${g.version ? `<span>${esc(g.version)}</span>` : ''}${g.guides.length ? '<span>공략</span>' : ''}<span>${PLAT[g.platform]}</span><span>${esc(g.genre)}</span></div>
   <h1>${esc(g.title)}</h1><div>${esc(g.orig)}</div><p>${esc(g.summary)}</p>
-  ${g.file ? `<a class="btn go" data-file="${esc(g.file)}" href="${esc(fileUrl(g.file))}" download>${esc(g.version)} 패치 받기</a><div>${esc([g.file.split('.').pop().toUpperCase(), g.size, g.date].filter(Boolean).join(' · '))} <span data-count="${esc(g.id)}">${count(g.id)}</span></div>` : g.progress ? `<div>작업 진행률 ${esc(g.progress)}%</div>` : '<div class="tag">아직 공개 전입니다. 공개되면 이 자리에 받기 버튼이 생깁니다.</div>'}</div></section>
+  ${g.file ? `<a class="btn go" data-file="${esc(g.file)}" href="${esc(fileUrl(g.file))}" download="${esc(g.saveas || g.file)}">${esc(g.version)} 패치 받기</a><div>${esc([g.file.split('.').pop().toUpperCase(), g.size, g.date].filter(Boolean).join(' · '))} <span data-count="${esc(g.id)}">${count(g.id)}</span></div>` : g.progress ? `<div>작업 진행률 ${esc(g.progress)}%</div>` : '<div class="tag">아직 공개 전입니다. 공개되면 이 자리에 받기 버튼이 생깁니다.</div>'}</div></section>
   <div class="cols"><div>
   ${g.shots.length ? s('스크린샷', `<div class="film" id="film" tabindex="0" aria-label="화면 그림, 좌우로 넘겨 보기">${g.shots.map((x, i) => `<img src="files/${encodeURIComponent(x)}" alt="${esc(g.title)} 한글 화면 ${i + 1}">`).join('')}</div><div class="filmnav"><button type="button" class="btn" data-d="-1">이전</button><span id="fn">1 / ${g.shots.length}</span><button type="button" class="btn" data-d="1">다음</button></div>`) : ''}
   ${g.guides.length ? s('공략', g.guides.map(x => `<div class="item"><span>${esc(x[0])}<br>${esc(x[2])}</span><a class="btn" data-file="${esc(x[1])}" href="${esc(fileUrl(x[1]))}" download>받기</a></div>`).join('')) : ''}
   ${g.readme ? s('먼저 읽어 주세요', `<p class="pre">${esc(g.readme)}</p>`) : ''}
   ${WEB ? s('웹패치', `<p>${webReady(g) ? '원본 파일을 넣으면 바로 한글판으로 바꿔 드립니다.' : '아직 이 게임의 웹패치는 준비 중입니다. 원본이 맞는지는 지금도 확인하실 수 있습니다.'} 파일은 전송되지 않고 이 브라우저 안에서만 처리합니다.</p>${patchBox()}
-  <dl style="margin-top:18px"><dt>원본 CRC32</dt><dd>${esc(g.crc32 || SOON)}</dd><dt>원본 SHA-1</dt><dd>${esc(g.sha1 || SOON)}</dd></dl>`) : s('원본 확인', `<p>아래 값과 같은 원본에만 적용됩니다. 값이 다르면 판본이나 헤더가 다른 파일입니다.</p><dl style="margin-top:14px"><dt>CRC32</dt><dd>${esc(g.crc32 || SOON)}</dd><dt>SHA-1</dt><dd>${esc(g.sha1 || SOON)}</dd></dl>`)}
+  <dl style="margin-top:18px"><dt>원본 CRC32</dt><dd>${esc(g.crc32 || SOON)}</dd><dt>원본 SHA-1</dt><dd>${esc(g.sha1 || SOON)}</dd></dl>`) : ''}
+  ${g.howto?.length ? s('적용 방법', '<p style="margin-bottom:14px">아래 중 한 가지를 고르세요.</p><ol class="steps">' + g.howto.map((h, i) => `<li><b>${'가나다라마바사'[i] || i + 1}</b><div><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p></div></li>`).join('') + '</ol>') : ''}
+  ${s('파일 확인', `<p>${esc(g.notice || '아래 값과 같은 원본에만 적용됩니다. 값이 다르면 판본이나 헤더가 다른 파일입니다.')}</p>
+  <h3 class="sub">원본</h3>${rows([['판본', g.rom], ['크기', g.romsize], ['CRC32', g.crc32 || SOON], ['MD5', g.md5], ['SHA-1', g.sha1], ['SHA-256', g.sha256]])}
+  ${g.result ? `<h3 class="sub">패치 후</h3>${rows([['크기', g.resultsize], ['CRC32', g.result], ['MD5', g.resultmd5], ['SHA-256', g.resultsha256]])}` : ''}`)}
+  ${issues.length ? s('알려진 문제', list(issues)) : ''}
+  ${g.tips?.length ? s('게임 팁', list(g.tips)) : ''}
   ${g.history.length ? s('변경 이력', `<dl>${g.history.map(h => `<dt>${esc(h[0])}</dt><dd>${esc(h[1])}<br>${esc(h[2])}</dd>`).join('')}</dl>`) : ''}
+  ${g.credits ? s('저작권과 글꼴', `<p class="pre">${esc(g.credits)}</p>`) : ''}
   </div><aside>
   ${s('게임 정보', `<dl><dt>기종</dt><dd>${PLAT[g.platform]}</dd><dt>장르</dt><dd>${esc(g.genre)}</dd><dt>발매</dt><dd>${esc(g.year)}년</dd><dt>제작</dt><dd>${esc(g.maker)}</dd><dt>유통</dt><dd>${esc(g.publisher)}</dd></dl>`)}
-  ${s('패치 정보', `<dl><dt>번역 범위</dt><dd>${esc(g.scope || SOON)}</dd><dt>동작 확인</dt><dd>${esc(g.tested || SOON)}</dd><dt>알려진 문제</dt><dd>${esc(g.issues || SOON)}</dd></dl>`)}
+  ${s('패치 정보', `<dl><dt>번역 범위</dt><dd>${esc(g.scope || SOON)}</dd><dt>동작 확인</dt><dd>${esc(g.tested || SOON)}</dd>${issues.length ? '' : `<dt>알려진 문제</dt><dd>${SOON}</dd>`}</dl>`)}
+  ${g.docs?.length ? s('함께 받는 문서', g.docs.map(x => `<div class="item"><a href="files/${encodeURIComponent(x[1])}" download>${esc(x[0])}</a></div>`).join('')) : ''}
   <a class="btn" href="#guide-${g.platform.toLowerCase()}">${PLAT[g.platform]} 적용 가이드</a>
   </aside></div>`;
   if (WEB) bindPatch(g);
