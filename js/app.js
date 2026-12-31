@@ -16,7 +16,7 @@ const GUIDE = {
 const st = { p: '', sort: 'new', q: '', guide: 'FC' };
 const status = g => g.file ? '배포중' : g.progress ? '작업중' : '공개 예정';
 const newest = (a, b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title, 'ko');
-const shot = g => g.shots.length ? 'files/' + encodeURIComponent(g.shots[0]) : `img/cover-${esc(g.id)}.png`;
+const shot = g => g.cover ? 'img/' + encodeURIComponent(g.cover) : g.shots.length ? 'files/' + encodeURIComponent(g.shots[0]) : `img/cover-${esc(g.id)}.png`;
 const main = $('#main');
 
 /* ---------- 다운로드 수 (GitHub Releases) ---------- */
@@ -56,7 +56,7 @@ const notice = () => NOTICES.length ? `<details class="note"><summary><b>공지�
 
 /* ---------- 홈 ---------- */
 function pageHome() {
-  const f = GAMES.find(g => g.id === SITE.featured && g.shots.length), out = GAMES.filter(g => g.file).sort(newest), work = GAMES.filter(g => !g.file && g.progress), soon = GAMES.filter(g => !g.file && !g.progress).sort(newest);
+  const f = GAMES.find(g => g.id === SITE.featured && (g.cover || g.shots.length)), out = GAMES.filter(g => g.file).sort(newest), work = GAMES.filter(g => !g.file && g.progress), soon = GAMES.filter(g => !g.file && !g.progress).sort(newest);
   const grid = l => `<div class="grid">${l.map(card).join('')}</div>`;
   main.innerHTML = (f ? `<a class="win feat" href="#g-${esc(f.id)}"><img src="${shot(f)}" alt="" width="500" height="312"><div><i>대표 작품 · ${PLAT[f.platform]}</i><h2>${esc(f.title)}</h2><p>${esc(f.summary)}</p><span class="btn">자세히 보기</span></div></a>` : '') + notice() +
     (work.length ? sec('진행 중인 작업', work.length + '종', '#patches', grid(work)) : '') +

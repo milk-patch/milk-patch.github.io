@@ -69,8 +69,8 @@ main{padding:48px var(--pad) 80px;min-height:50vh}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:40px 24px}
 .card{display:flex;flex-direction:column;text-decoration:none}
 .card>img{display:block;width:100%;aspect-ratio:96/60;object-fit:contain;background:#0d0d0d}
-.card>img,.feat>img,.head>img{filter:saturate(.7) brightness(.85);transition:filter .15s}
-.card:hover>img,.feat:hover>img{filter:none}
+.card>img[src*="cover-"],.feat>img[src*="cover-"],.head>img[src*="cover-"]{filter:saturate(.7) brightness(.85);transition:filter .15s}
+.card:hover>img[src*="cover-"],.feat:hover>img[src*="cover-"]{filter:none}
 .card>div{padding-top:12px;display:flex;flex-direction:column;gap:3px}
 .card .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--sub)}
 .card small{font-size:14px;color:var(--sub);line-height:1.5}

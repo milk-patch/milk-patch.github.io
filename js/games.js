@@ -39,7 +39,7 @@ const NOTICES = [];
 
 const GAMES = [
   {
-    id: "asteka", title: "태양의 신전 - 아스테카 Ⅱ", orig: "太陽の神殿 アステカII",
+    id: "asteka", title: "태양의 신전 - 아스테카 Ⅱ", cover: "title-asteka.png", orig: "太陽の神殿 アステカII",
     platform: "FC", genre: "어드벤처", year: 1988, maker: "일본 팔콤, 컴파일", publisher: "도쿄서적",
     summary: "마야 유적 치첸이트사를 돌며 태양의 열쇠를 찾는 어드벤처입니다. 패미컴판에는 롤플레잉 요소와 새 음악이 더해졌습니다.",
     version: "v1.0.0", date: "2026-12-31", file: "asteka-v1.0.0.bps", size: "65 KB", crc32: "DFE39C1E", sha1: "", header: "", result: "106DD720",
@@ -132,4 +132,4 @@ const GAMES = [
     readme: "저장 방법이나 주의할 점. 줄을 바꿀 때는 \\n 을 씁니다.",
     guides: [["완전 공략집", "portopia-guide.pdf", "3 MB"]],     <- 직접 만든 공략
     shots: ["portopia-1.png", "portopia-2.png"]      <- files 폴더에 넣은 화면 그림
-   표지를 바꾸려면 img/cover-게임id.png 파일을 같은 이름으로 바꾸세요. */
+   대표 이미지를 바꾸려면 그림을 img 폴더에 넣고 cover 칸에 이름을 적습니다.  예) cover: "title-portopia.png" */
